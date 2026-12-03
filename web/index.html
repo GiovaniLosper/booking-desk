@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book the studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header><b>Booking Desk</b><span>Demo studio · nothing is emailed or charged</span><a href="/admin">Studio sign in</a></header>
+  <main class="book">
+    <form id="form" novalidate>
+      <h1>Book the studio</h1>
+      <fieldset><legend>Service</legend><div id="services" class="choices"></div></fieldset>
+      <div class="pair">
+        <label>Date<input id="day" type="date" required></label>
+        <label><span>Hours: <output id="hoursOut"></output></span><input id="hours" type="range"></label>
+      </div>
+      <p id="dayNote" class="warn" role="status"></p>
+      <fieldset><legend>Extras</legend><div id="extras" class="checks"></div></fieldset>
+      <div class="pair">
+        <label>Your name<input id="name" maxlength="80" autocomplete="name" required></label>
+        <label>Email<input id="email" type="email" maxlength="120" autocomplete="email" required></label>
+      </div>
+      <label>Anything we should know? (optional)<textarea id="notes" maxlength="1000" rows="3"></textarea></label>
+    </form>
+    <aside>
+      <div id="quote">
+        <h2>Your estimate</h2>
+        <ul id="lines"></ul>
+        <p class="total"><span>Total</span><strong id="total"></strong></p>
+        <p id="error" class="warn" role="alert"></p>
+        <button form="form" id="send">Request booking</button>
+        <small>An estimate, not a final price. The studio confirms by email.</small>
+      </div>
+      <div id="done" hidden>
+        <h2>Request sent</h2>
+        <p>Reference <strong id="reference"></strong>. The studio will review it and reply.</p>
+        <button id="again" type="button">Make another request</button>
+      </div>
+    </aside>
+  </main>
+  <script src="/book.js"></script>
+</body>
+</html>

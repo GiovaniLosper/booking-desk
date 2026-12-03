@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio admin · Booking Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header><b>Booking Desk</b><span>Studio admin · demo data</span><a href="/">Booking page</a><button id="logout" class="ghost" type="button" hidden>Sign out</button></header>
+  <form id="login" class="login" hidden>
+    <h1>Studio sign in</h1>
+    <p>The password is printed in the terminal that started the app.</p>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="warn" role="alert"></p>
+    <button>Sign in</button>
+  </form>
+  <main id="admin" class="admin" hidden>
+    <nav aria-label="Requests"><p id="count"></p><ul id="list"></ul></nav>
+    <article id="detail">
+      <div><span id="badge" class="badge"></span><h1 id="who"></h1><p id="meta"></p></div>
+      <p id="clientNotes" class="note"></p>
+      <ul id="breakdown"></ul>
+      <label>Quote in rand<input id="amount" type="number" min="1" step="0.01"></label>
+      <label>Message to client (optional)<textarea id="message" rows="3" maxlength="1000"></textarea></label>
+      <p id="status" class="warn" role="status"></p>
+      <div class="actions"><button id="decline" class="ghost" type="button">Decline</button><button id="approve" type="button">Approve and send quote</button></div>
+    </article>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>
